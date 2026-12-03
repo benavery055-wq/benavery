@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 export const PALETTES = [
-  { id: "bubblegum", label: "Bubblegum" },
-  { id: "citrus", label: "Citrus Punch" },
-  { id: "mint", label: "Cyber Mint" },
-  { id: "arcade", label: "Night Arcade" },
+  { id: "bubblegum", label: "Navy" },
+  { id: "citrus", label: "Forest" },
+  { id: "mint", label: "Brick" },
+  { id: "arcade", label: "Dark" },
 ] as const;
 type PaletteId = (typeof PALETTES)[number]["id"];
 

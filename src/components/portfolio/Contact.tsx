@@ -70,7 +70,7 @@ export function Contact() {
           <div className="pop-lg grid place-items-center rounded-3xl bg-card p-10 text-center text-foreground">
             <div>
               <p className="text-6xl">💌</p>
-              <h3 className="mt-4 text-3xl font-extrabold">Message sent!</h3>
+              <h3 className="mt-4 text-3xl font-semibold">Message sent!</h3>
               <p className="mt-2 text-muted-foreground">Thanks, {form.name.split(" ")[0]}. Ben will reply to {form.email}.</p>
               <button type="button" onClick={() => { setSent(false); setForm({ name: "", email: "", topic: TOPICS[0]!, message: "" }); }} className="pop pop-hover mt-6 rounded-full bg-secondary px-5 py-2 font-bold text-secondary-foreground">
                 Send another
@@ -87,7 +87,7 @@ export function Contact() {
               <legend className="text-sm font-bold">Topic</legend>
               <div className="mt-1 flex flex-wrap gap-2">
                 {TOPICS.map((t) => (
-                  <button key={t} type="button" aria-pressed={form.topic === t} onClick={() => setForm({ ...form, topic: t })} className={`rounded-full border-2 border-border px-3 py-1 text-sm font-bold ${form.topic === t ? "bg-primary text-primary-foreground" : "bg-background"}`}>
+                  <button key={t} type="button" aria-pressed={form.topic === t} onClick={() => setForm({ ...form, topic: t })} className={`rounded-full border border-border px-3 py-1 text-sm font-bold ${form.topic === t ? "bg-primary text-primary-foreground" : "bg-background"}`}>
                     {t}
                   </button>
                 ))}

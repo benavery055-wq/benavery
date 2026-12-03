@@ -3,7 +3,6 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
-import { Marquee } from "@/components/portfolio/Marquee";
 import { Projects } from "@/components/portfolio/Projects";
 import { Resume } from "@/components/portfolio/Resume";
 import { Testimonials } from "@/components/portfolio/Testimonials";
@@ -70,7 +69,7 @@ function Index() {
 
       <main>
         <Hero onTalk={() => setAgentOpen(true)} />
-        <Marquee />
+        
         <Projects />
         <Resume />
         <Testimonials />

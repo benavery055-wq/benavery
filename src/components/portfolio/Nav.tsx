@@ -25,7 +25,7 @@ export function Nav() {
       <nav
         className={`pop mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-full bg-card px-4 py-2 transition-all sm:flex sm:justify-between ${scrolled ? "shadow-none" : ""}`}
       >
-        <a href="#top" className="font-display text-xl font-extrabold" onClick={() => blip(660)}>
+        <a href="#top" className="font-display text-xl font-semibold" onClick={() => blip(660)}>
           ben<span className="text-primary">.</span>avery
         </a>
         <div className="hidden items-center gap-1 md:flex">

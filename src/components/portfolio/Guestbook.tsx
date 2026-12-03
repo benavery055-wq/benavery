@@ -76,7 +76,7 @@ export function Guestbook() {
               <legend className="text-sm font-bold">Stamp</legend>
               <div className="mt-1 flex flex-wrap gap-2">
                 {EMOJIS.map((em) => (
-                  <button key={em} type="button" aria-label={`Stamp ${em}`} aria-pressed={emoji === em} onClick={() => setEmoji(em)} className={`grid size-10 place-items-center rounded-xl border-2 border-border text-xl ${emoji === em ? "bg-secondary" : "bg-background"}`}>
+                  <button key={em} type="button" aria-label={`Stamp ${em}`} aria-pressed={emoji === em} onClick={() => setEmoji(em)} className={`grid size-10 place-items-center rounded-xl border border-border text-xl ${emoji === em ? "bg-secondary" : "bg-background"}`}>
                     {em}
                   </button>
                 ))}
@@ -86,7 +86,7 @@ export function Guestbook() {
               <legend className="text-sm font-bold">Note color</legend>
               <div className="mt-1 flex gap-2">
                 {SWATCHES.map((s) => (
-                  <button key={s} type="button" aria-label={`Color ${s}`} aria-pressed={color === s} onClick={() => setColor(s)} className={`size-9 rounded-full border-2 border-border ${BG[s]} ${color === s ? "ring-3 ring-ring ring-offset-2" : ""}`} />
+                  <button key={s} type="button" aria-label={`Color ${s}`} aria-pressed={color === s} onClick={() => setColor(s)} className={`size-9 rounded-full border border-border ${BG[s]} ${color === s ? "ring-3 ring-ring ring-offset-2" : ""}`} />
                 ))}
               </div>
             </fieldset>
@@ -101,7 +101,7 @@ export function Guestbook() {
             <li key={g.id} className={`pop ${BG[(g.color as Swatch) in BG ? (g.color as Swatch) : "sun"]} rounded-2xl p-4 text-ink ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
               <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
                 <span className="text-3xl">{g.emoji}</span>
-                <p className="truncate font-display font-extrabold">{g.name}</p>
+                <p className="truncate font-display font-semibold">{g.name}</p>
               </div>
               <p className="mt-2 break-words">{g.message}</p>
             </li>

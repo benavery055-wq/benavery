@@ -70,7 +70,7 @@ export function Booking() {
         {done ? (
           <div className="pop-lg mx-auto max-w-xl rounded-3xl bg-accent p-10 text-center text-accent-foreground">
             <CalendarCheck className="mx-auto size-12" />
-            <h3 className="mt-4 text-3xl font-extrabold">You're booked!</h3>
+            <h3 className="mt-4 text-3xl font-semibold">You're booked!</h3>
             <p className="mt-2 text-lg">{done}</p>
             <button type="button" onClick={() => { setDone(null); setSlot(null); setForm({ name: "", email: "", note: "" }); }} className="pop pop-hover mt-6 rounded-full bg-card px-5 py-2 font-bold text-foreground">
               Book another
@@ -79,7 +79,7 @@ export function Booking() {
         ) : (
           <div className="grid gap-6 lg:grid-cols-3">
             <div className="pop rounded-3xl bg-card p-5">
-              <h3 className="text-lg font-extrabold">1. Meeting type</h3>
+              <h3 className="text-lg font-semibold">1. Meeting type</h3>
               <div className="mt-3 space-y-2">
                 {MEETING_TYPES.map((m) => (
                   <button key={m.id} type="button" aria-pressed={type === m.id} onClick={() => setType(m.id)} className={`pop pop-hover grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl p-3 text-left ${type === m.id ? "bg-secondary text-secondary-foreground" : "bg-background"}`}>
@@ -91,14 +91,14 @@ export function Booking() {
               </div>
             </div>
             <div className="pop rounded-3xl bg-card p-5">
-              <h3 className="text-lg font-extrabold">2. Day & time</h3>
+              <h3 className="text-lg font-semibold">2. Day & time</h3>
               <Calendar mode="single" selected={day} onSelect={(d) => { setDay(d); setSlot(null); }} disabled={(d) => !isBookableDay(d)} className="mx-auto mt-2" />
               {iso ? (
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   {taken.isLoading ? <p className="col-span-3 text-sm">Checking times…</p> : null}
                   {!taken.isLoading && slots.length === 0 ? <p className="col-span-3 text-sm">Fully booked. Try another day!</p> : null}
                   {slots.map((s) => (
-                    <button key={s} type="button" aria-pressed={slot === s} onClick={() => setSlot(s)} className={`rounded-xl border-2 border-border py-2 text-sm font-bold ${slot === s ? "bg-primary text-primary-foreground" : "bg-background hover:bg-secondary"}`}>
+                    <button key={s} type="button" aria-pressed={slot === s} onClick={() => setSlot(s)} className={`rounded-xl border border-border py-2 text-sm font-bold ${slot === s ? "bg-primary text-primary-foreground" : "bg-background hover:bg-secondary"}`}>
                       {s}
                     </button>
                   ))}
@@ -108,7 +108,7 @@ export function Booking() {
               )}
             </div>
             <form className="pop rounded-3xl bg-card p-5" onSubmit={(e) => { e.preventDefault(); book.mutate(); }}>
-              <h3 className="text-lg font-extrabold">3. Your details</h3>
+              <h3 className="text-lg font-semibold">3. Your details</h3>
               <div className="mt-3 space-y-3">
                 <label className="block"><span className="text-sm font-bold">Name</span><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={100} className="pop mt-1 w-full rounded-xl bg-background px-3 py-2" /></label>
                 <label className="block"><span className="text-sm font-bold">Email</span><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={255} className="pop mt-1 w-full rounded-xl bg-background px-3 py-2" /></label>

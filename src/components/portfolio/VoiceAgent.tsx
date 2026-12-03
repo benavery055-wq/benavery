@@ -107,15 +107,15 @@ export function VoiceAgent({ open, setOpen }: { open: boolean; setOpen: (o: bool
     <>
       {!open ? (
         <button type="button" onClick={() => setOpen(true)} aria-label="Talk to Ben's AI twin" className="pop-lg pop-hover fixed bottom-5 right-5 z-50 grid size-16 place-items-center rounded-full bg-primary text-3xl text-primary-foreground">
-          <span className="animate-wobble">🎙️</span>
+          <span className="">🎙️</span>
         </button>
       ) : null}
       {open ? (
         <div role="dialog" aria-label="Ben's AI twin" className="pop-lg fixed inset-x-3 bottom-3 z-50 flex max-h-[80vh] flex-col overflow-hidden rounded-3xl bg-card sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[380px]">
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b-2 border-border bg-primary p-4 text-primary-foreground">
-            <div className={`pop grid size-12 place-items-center rounded-full bg-secondary text-2xl ${active ? "animate-wobble" : ""}`}>🤖</div>
+            <div className={`pop grid size-12 place-items-center rounded-full bg-secondary text-2xl ${active ? "" : ""}`}>🤖</div>
             <div className="min-w-0">
-              <p className="truncate font-display text-lg font-extrabold">Ben's AI twin</p>
+              <p className="truncate font-display text-lg font-semibold">Ben's AI twin</p>
               <p className="text-xs font-semibold opacity-90">{listening ? "Listening…" : chat.isPending ? "Thinking…" : speaking ? "Speaking…" : "Ask by voice or text"}</p>
             </div>
             <div className="flex gap-1">
@@ -134,14 +134,14 @@ export function VoiceAgent({ open, setOpen }: { open: boolean; setOpen: (o: bool
           </div>
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
             {msgs.map((m, i) => (
-              <div key={i} className={`max-w-[85%] rounded-2xl border-2 border-border px-3 py-2 text-sm ${m.role === "user" ? "ml-auto bg-secondary text-secondary-foreground" : "bg-background"}`}>
+              <div key={i} className={`max-w-[85%] rounded-2xl border border-border px-3 py-2 text-sm ${m.role === "user" ? "ml-auto bg-secondary text-secondary-foreground" : "bg-background"}`}>
                 {m.content}
               </div>
             ))}
             {msgs.length === 1 ? (
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} type="button" onClick={() => send(s)} className="rounded-full border-2 border-border bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+                  <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-border bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
                     {s}
                   </button>
                 ))}
@@ -152,7 +152,7 @@ export function VoiceAgent({ open, setOpen }: { open: boolean; setOpen: (o: bool
             <button type="button" onClick={toggleMic} disabled={!micSupported} aria-label={listening ? "Stop listening" : "Speak your question"} title={micSupported ? "" : "Voice input isn't supported in this browser"} className={`pop grid size-10 place-items-center rounded-full disabled:opacity-40 ${listening ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>
               {listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
             </button>
-            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Type a question…" aria-label="Your question" className="min-w-0 rounded-full border-2 border-border bg-background px-4" />
+            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Type a question…" aria-label="Your question" className="min-w-0 rounded-full border border-border bg-background px-4" />
             <button type="submit" disabled={chat.isPending || !text.trim()} aria-label="Send question" className="pop grid size-10 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-50">
               <Send className="size-4" />
             </button>

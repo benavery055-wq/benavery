@@ -21,14 +21,14 @@ export function Hero({ onTalk }: { onTalk: () => void }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <span className="pop inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
-            <span className="size-2 animate-pulse rounded-full bg-foreground" /> Open for fun projects & roles
+            <span className="size-2 animate-pulse rounded-full bg-foreground" /> Available for new projects &amp; roles
           </span>
-          <h1 className="mt-6 text-6xl font-extrabold leading-[0.9] sm:text-8xl">
+          <h1 className="mt-6 text-6xl font-semibold leading-[0.9] sm:text-8xl">
             Hi, I'm Ben.
             <br />I make{" "}
             <span className="relative inline-block">
-              <span className="relative z-10">playful</span>
-              <span className="absolute inset-x-0 bottom-1 -z-0 h-5 -rotate-1 bg-secondary sm:h-7" />
+              <span className="relative z-10">thoughtful</span>
+              <span className="absolute inset-x-0 bottom-1 -z-0 h-5 bg-accent sm:h-7" />
             </span>{" "}
             <span className="text-primary">things.</span>
           </h1>
@@ -48,8 +48,8 @@ export function Hero({ onTalk }: { onTalk: () => void }) {
           </div>
         </div>
 
-        <aside aria-label="What Ben is up to now" className="pop-lg relative rotate-1 rounded-3xl bg-card p-6">
-          <span className="pop absolute -top-4 left-6 -rotate-3 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary-foreground">
+        <aside aria-label="What Ben is up to now" className="pop-lg relative rounded-3xl bg-card p-6">
+          <span className="pop absolute -top-4 left-6 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary-foreground">
             /now
           </span>
           <ul className="mt-2 space-y-4">
@@ -75,8 +75,6 @@ export function Hero({ onTalk }: { onTalk: () => void }) {
           </div>
         </aside>
       </div>
-      <span aria-hidden="true" className="animate-float absolute right-[8%] top-10 hidden text-5xl lg:block">✨</span>
-      <span aria-hidden="true" className="animate-wobble absolute bottom-8 left-[45%] hidden text-5xl lg:block">🍭</span>
     </section>
   );
 }

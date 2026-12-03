@@ -25,7 +25,7 @@ export function Resume() {
               <span className={`pop absolute -left-[46px] top-5 size-6 rounded-full ${DOTS[i % 4] ?? "bg-sun"}`} />
               <div className="pop rounded-2xl bg-card p-6">
                 <p className="text-sm font-bold uppercase tracking-wider text-primary">{t.period}</p>
-                <h3 className="mt-1 text-2xl font-extrabold">{t.role}</h3>
+                <h3 className="mt-1 text-2xl font-semibold">{t.role}</h3>
                 <p className="font-semibold text-muted-foreground">{t.org}</p>
                 <ul className="mt-3 space-y-1">
                   {t.points.map((p) => (
